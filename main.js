@@ -26,35 +26,6 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Servizi: anteprima che segue il cursore
-  var services = document.getElementById('servizi');
-  var float = services && services.querySelector('.float');
-  if (services && float) {
-    var items = float.querySelectorAll('[data-key]');
-    var active = null;
-
-    function show(key) {
-      active = key;
-      items.forEach(function (el) {
-        var on = el.getAttribute('data-key') === key;
-        el.classList.toggle('on', on);
-        if (el.tagName === 'VIDEO') { if (on) play(el); else el.pause(); }
-      });
-      float.style.opacity = key ? '1' : '0';
-    }
-
-    services.querySelectorAll('.svc').forEach(function (row) {
-      row.addEventListener('mouseenter', function () { show(row.getAttribute('data-media')); });
-    });
-    services.addEventListener('mouseleave', function () { show(null); });
-    services.addEventListener('mousemove', function (e) {
-      var r = services.getBoundingClientRect();
-      var x = e.clientX - r.left + 24;
-      var y = e.clientY - r.top - 140;
-      float.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + (active ? -3 : 0) + 'deg)';
-    });
-  }
-
   // AI Lab: tab che cambiano il formato mostrato
   var tabs = document.querySelectorAll('.tab');
   var panels = document.querySelectorAll('.viewer > .panel');
