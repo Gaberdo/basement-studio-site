@@ -1,0 +1,11 @@
+{
+  "name": "Basement Studio",
+  "short_name": "Basement",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#E7E4E0",
+  "background_color": "#E7E4E0",
+  "display": "browser"
+}
