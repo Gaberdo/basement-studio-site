@@ -219,6 +219,9 @@ footer .mq {
 @keyframes rise { from { transform: translateY(40%); opacity: 0; } }
 
 /* ---------- Mobile ---------- */
+@media (min-width: 821px) {
+  .case-tall { aspect-ratio: auto; align-self: stretch; }
+}
 @media (max-width: 820px) {
   .side { display: none; }
   .wrap { padding-left: 20px; padding-right: 20px; }
