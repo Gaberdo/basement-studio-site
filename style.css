@@ -123,11 +123,15 @@ figure { margin: 0; }
 .tile { border-radius: 6px; background: var(--tile); overflow: hidden; }
 .tile img, .tile video { transition: transform 1.2s var(--ease); }
 .tile:hover img, .tile:hover video { transform: scale(1.06); }
-@property --ps { syntax: '<number>'; inherits: true; initial-value: 1.04; }
-/* Pan: la foto scorre dentro il riquadro mentre si scorre la pagina (dal viso alle scarpe) */
-.pan { position: relative; }
-.pan .pan-img { position: absolute; left: 0; top: 0; width: 100%; height: auto; transition: --ps .9s var(--ease); will-change: transform; transform: translate3d(0, var(--py, 0px), 0) scale(var(--ps, 1.04)); transform-origin: 50% 0; }
-.tile.pan:hover .pan-img { transform: translate3d(0, var(--py, 0px), 0) scale(var(--ps, 1.04)); }
+/* Kappa: foto intera con scia di movimento (la scia è un PNG/WebP separato, il soggetto resta nitido) */
+.motion { position: relative; background: linear-gradient(90deg, #DACBCA, #C9BBB7); }
+.motion img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+.tile.motion:hover img { transform: translateX(-50%) scale(1.03); }
+.motion-base { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.case-grid.in .motion-trail { animation: whoosh 1.4s var(--ease) .35s both, breathe 3.6s ease-in-out 1.9s infinite alternate; }
+@keyframes whoosh { from { clip-path: inset(0 100% 0 0); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes breathe { from { opacity: 1; } to { opacity: .6; } }
+
 .ph {
   background: repeating-linear-gradient(135deg, #D6D2CD 0 14px, #CFCAC4 14px 28px);
   display: flex; align-items: center; justify-content: center; color: var(--muted);
