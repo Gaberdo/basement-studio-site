@@ -26,6 +26,36 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // Kappa Authentic: la foto orizzontale scorre dal viso alle scarpe mentre la sezione passa sullo schermo
+  document.querySelectorAll('.pan').forEach(function (box) {
+    var img = box.querySelector('.pan-img');
+    if (!img) return;
+    if (reduced) { img.style.setProperty('--py', '-18%'); return; }
+    var cur = 0, target = 0, running = false, visible = false;
+    function measure() {
+      var r = box.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var p = (vh - r.top) / (vh + r.height);
+      p = Math.max(0, Math.min(1, p));
+      var excess = Math.max(0, img.offsetHeight * 1.04 - box.clientHeight);
+      target = -excess * p;
+    }
+    function frame() {
+      measure();
+      cur += (target - cur) * 0.12;
+      img.style.setProperty('--py', cur.toFixed(1) + 'px');
+      if (visible || Math.abs(target - cur) > 0.5) { requestAnimationFrame(frame); } else { running = false; }
+    }
+    function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); }).observe(box);
+    } else { visible = true; start(); }
+    window.addEventListener('resize', start);
+    box.addEventListener('mouseenter', function () { img.style.setProperty('--ps', '1.09'); });
+    box.addEventListener('mouseleave', function () { img.style.setProperty('--ps', '1.04'); });
+    img.addEventListener('load', start);
+  });
+
   // AI Lab: tab che cambiano il formato mostrato
   var tabs = document.querySelectorAll('.tab');
   var panels = document.querySelectorAll('.viewer > .panel');

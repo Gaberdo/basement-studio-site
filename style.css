@@ -123,6 +123,11 @@ figure { margin: 0; }
 .tile { border-radius: 6px; background: var(--tile); overflow: hidden; }
 .tile img, .tile video { transition: transform 1.2s var(--ease); }
 .tile:hover img, .tile:hover video { transform: scale(1.06); }
+@property --ps { syntax: '<number>'; inherits: true; initial-value: 1.04; }
+/* Pan: la foto scorre dentro il riquadro mentre si scorre la pagina (dal viso alle scarpe) */
+.pan { position: relative; }
+.pan .pan-img { position: absolute; left: 0; top: 0; width: 100%; height: auto; transition: --ps .9s var(--ease); will-change: transform; transform: translate3d(0, var(--py, 0px), 0) scale(var(--ps, 1.04)); transform-origin: 50% 0; }
+.tile.pan:hover .pan-img { transform: translate3d(0, var(--py, 0px), 0) scale(var(--ps, 1.04)); }
 .ph {
   background: repeating-linear-gradient(135deg, #D6D2CD 0 14px, #CFCAC4 14px 28px);
   display: flex; align-items: center; justify-content: center; color: var(--muted);
