@@ -123,14 +123,11 @@ figure { margin: 0; }
 .tile { border-radius: 6px; background: var(--tile); overflow: hidden; }
 .tile img, .tile video { transition: transform 1.2s var(--ease); }
 .tile:hover img, .tile:hover video { transform: scale(1.06); }
-/* Kappa: foto intera con scia di movimento (la scia è un PNG/WebP separato, il soggetto resta nitido) */
-.motion { position: relative; background: linear-gradient(90deg, #DACBCA, #C9BBB7); }
-.motion img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
-.tile.motion:hover img { transform: translateX(-50%) scale(1.03); }
-.motion-base { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
-.case-grid.in .motion-trail { animation: whoosh 1.4s var(--ease) .35s both, breathe 3.6s ease-in-out 1.9s infinite alternate; }
-@keyframes whoosh { from { clip-path: inset(0 100% 0 0); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
-@keyframes breathe { from { opacity: 1; } to { opacity: .6; } }
+/* Kappa: foto quadrata mostrata intera (testa e piedi) dentro il riquadro orizzontale, su un fondo che riprende il fondale */
+.full { position: relative; background: linear-gradient(90deg, #DACBCA, #C9BBB7); }
+.full img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+.tile.full:hover img { transform: translateX(-50%) scale(1.03); }
+.full-img { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
 
 .ph {
   background: repeating-linear-gradient(135deg, #D6D2CD 0 14px, #CFCAC4 14px 28px);
