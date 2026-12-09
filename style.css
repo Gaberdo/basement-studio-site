@@ -118,11 +118,6 @@ figure { margin: 0; }
 .case-small { min-height: 260px; }
 .case-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex: 1; }
 .clip { position: relative; }
-.case-side.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "wide del" "v1 v2"; }
-.split .s-wide { grid-area: wide; aspect-ratio: 3 / 2; }
-.split .s-del { grid-area: del; }
-.split .s-v1 { grid-area: v1; aspect-ratio: 2 / 3; }
-.split .s-v2 { grid-area: v2; aspect-ratio: 2 / 3; }
 
 .case.mirror .case-tall { order: 2; }
 .tile { border-radius: 6px; background: var(--tile); overflow: hidden; }
@@ -235,7 +230,6 @@ footer .mq {
   .hero-bar nav { gap: 18px; }
   .case-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-trio .delivery { grid-column: span 2; }
-  .case-side.split { grid-template-areas: "wide wide" "v1 v2" "del del"; }
   .hero-title { top: 340px; font-size: 23vw; }
   .case-meta { text-align: left; }
   .delivery p { font-size: 16px; }
