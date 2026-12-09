@@ -1,4 +1,28 @@
 /* Basement Studio — one-page */
+
+/* Font ospitati sul sito (nessuna richiesta a Google). Licenza SIL OFL: assets/fonts/OFL-*.txt */
+@font-face {
+  font-family: 'Archivo';
+  src: url('assets/fonts/archivo-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('assets/fonts/jetbrains-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('assets/fonts/jetbrains-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --bg: #E7E4E0;
   --ink: #0E0E0E;
