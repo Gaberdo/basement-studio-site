@@ -116,8 +116,10 @@ figure { margin: 0; }
 .case-wide { aspect-ratio: 16 / 10; }
 .case-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; flex: 1; }
 .case-small { min-height: 260px; }
-.case-trio .case-small { position: relative; aspect-ratio: 2 / 3; min-height: 0; }
+/* riquadri piccoli sempre verticali 2:3 (padding-top: funziona anche in Safari) */
+.case-trio .case-small { position: relative; height: 0; min-height: 0; padding-top: 150%; align-self: start; }
 .case-trio .case-small > img, .case-trio .case-small > video { position: absolute; inset: 0; }
+.case-trio .case-small > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .case-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex: 1; }
 .clip { position: relative; }
 
