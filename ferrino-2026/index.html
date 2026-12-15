@@ -75,9 +75,9 @@ section[id]{scroll-margin-top:40px}
 .views button.on,.views button:hover{opacity:1}
 
 /* grid view */
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);row-gap:clamp(48px,5vw,80px);align-items:start}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,48px);row-gap:clamp(48px,5vw,80px);align-items:start;max-width:1100px;margin:0 auto}
 .card{position:relative;cursor:pointer}
-.card.k1,.card.k3{margin-top:clamp(40px,6vw,96px)}
+.card.k1{margin-top:clamp(40px,6vw,96px)}
 .card-m{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:3px;background:var(--tile)}
 .card-m>img,.card-m>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),opacity .5s}
 .card:hover .card-m>img{transform:scale(1.035)}
@@ -254,7 +254,8 @@ body:not(.editing) .opt:empty{display:none}
 @media (max-width:1000px){
   .hero-intro{grid-column:1 / span 7}.hero-note{grid-column:8 / span 5}.hero-scroll{display:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .card.k2{margin-top:0}
+  .card.k1{margin-top:0}
+  .card:nth-child(even){margin-top:clamp(40px,6vw,96px)}
   .row{grid-template-columns:40px minmax(0,1.3fr) minmax(0,1fr) 56px 24px}.r-tg{display:none}
   .svc-grid,.ideas{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
   .ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -269,7 +270,7 @@ body:not(.editing) .opt:empty{display:none}
   .hero-foot{grid-template-columns:1fr}.hero-intro,.hero-note{grid-column:1}
   .grid{row-gap:56px}
   .grid{column-gap:12px;row-gap:40px}
-  .card.k1,.card.k3{margin-top:40px}
+  .card:nth-child(even){margin-top:40px}
   .card-c{grid-template-columns:minmax(0,1fr)}.card-c>span.mono{display:none}.card-tags{font-size:10.5px}.card-tags{grid-column:1}.card-tags .yr{display:block;margin-left:0}
   .row{grid-template-columns:30px minmax(0,1fr) 20px;row-gap:4px}.r-ti{grid-column:2;grid-row:2}.r-yr{display:none}.r-ar{grid-row:1 / span 2;grid-column:3}
   .svc-grid,.ideas,.ct-grid{grid-template-columns:1fr}
@@ -323,84 +324,6 @@ body:not(.editing) .opt:empty{display:none}
   "next": "Prossimo progetto"
  },
  "projects": [
-  {
-   "id": "briko-occhiali",
-   "client": "Briko",
-   "title": "Occhiali",
-   "year": "2026",
-   "tags": "Still life · Campagna",
-   "cover": "assets/img/briko-occhiali-01.jpg",
-   "brief": "Still life per gli occhiali sportivi Briko: luce dura, riflessi e tagli di luce blu per raccontare forma e dettagli tecnici del prodotto.",
-   "delivery": "Still life prodotto per campagna e social",
-   "media": [
-    {
-     "type": "img",
-     "src": "assets/img/briko-occhiali-02.jpg",
-     "size": "full",
-     "ratio": "auto"
-    },
-    {
-     "type": "img",
-     "src": "assets/img/briko-occhiali-01.jpg",
-     "size": "quarter",
-     "ratio": "2/3"
-    },
-    {
-     "type": "img",
-     "src": "assets/img/briko-occhiali-03.jpg",
-     "size": "quarter",
-     "ratio": "2/3"
-    },
-    {
-     "type": "img",
-     "src": "assets/img/briko-occhiali-04.jpg",
-     "size": "quarter",
-     "ratio": "2/3"
-    },
-    {
-     "type": "img",
-     "src": "assets/img/briko-occhiali-05.jpg",
-     "size": "quarter",
-     "ratio": "2/3"
-    }
-   ]
-  },
-  {
-   "id": "briko-casco",
-   "client": "Briko",
-   "title": "Casco",
-   "year": "2026",
-   "tags": "Still life · Campagna",
-   "cover": "assets/img/briko-casco-01.jpg",
-   "brief": "Caschi Briko su set di colore pieno, tra luce netta e mosso creativo, per immagini di campagna e social.",
-   "delivery": "Still life prodotto per campagna e social",
-   "media": [
-    {
-     "type": "img",
-     "src": "assets/img/briko-casco-01.jpg",
-     "size": "half",
-     "ratio": "2/3"
-    },
-    {
-     "type": "img",
-     "src": "assets/img/briko-casco-04.jpg",
-     "size": "half",
-     "ratio": "2/3"
-    },
-    {
-     "type": "img",
-     "src": "assets/img/briko-casco-02.jpg",
-     "size": "half",
-     "ratio": "2/3"
-    },
-    {
-     "type": "img",
-     "src": "assets/img/briko-casco-03.jpg",
-     "size": "half",
-     "ratio": "2/3"
-    }
-   ]
-  },
   {
    "id": "kappa-authentic",
    "client": "Kappa",
@@ -540,6 +463,48 @@ body:not(.editing) .opt:empty{display:none}
      "src": "assets/img/sebago-cover.jpg",
      "size": "quarter",
      "ratio": "9/16"
+    }
+   ]
+  },
+  {
+   "id": "briko-occhiali",
+   "client": "Briko",
+   "title": "Occhiali",
+   "year": "2026",
+   "tags": "Still life · Campagna",
+   "cover": "assets/img/briko-occhiali-01.jpg",
+   "brief": "Still life per gli occhiali sportivi Briko: luce dura, riflessi e tagli di luce blu per raccontare forma e dettagli tecnici del prodotto.",
+   "delivery": "Still life prodotto per campagna e social",
+   "media": [
+    {
+     "type": "img",
+     "src": "assets/img/briko-occhiali-02.jpg",
+     "size": "full",
+     "ratio": "auto"
+    },
+    {
+     "type": "img",
+     "src": "assets/img/briko-occhiali-01.jpg",
+     "size": "quarter",
+     "ratio": "2/3"
+    },
+    {
+     "type": "img",
+     "src": "assets/img/briko-occhiali-03.jpg",
+     "size": "quarter",
+     "ratio": "2/3"
+    },
+    {
+     "type": "img",
+     "src": "assets/img/briko-occhiali-04.jpg",
+     "size": "quarter",
+     "ratio": "2/3"
+    },
+    {
+     "type": "img",
+     "src": "assets/img/briko-occhiali-05.jpg",
+     "size": "quarter",
+     "ratio": "2/3"
     }
    ]
   },
@@ -834,7 +799,7 @@ function visibleProjects(){return S.projects.map(function(p,i){return {p:p,i:i};
 function card(x,k){
   var p=x.p, i=x.i, P='projects.'+i;
   var tools=editing?'<div class="img-tools"><button data-imgact="img" data-p="'+P+'.cover">Copertina</button><button data-openedit="'+i+'">Apri scheda →</button></div>':'';
-  return '<article class="card k'+(k%4)+' rv" data-open="'+i+'"'+LI('projects',i)+'>'+
+  return '<article class="card k'+(k%3)+' rv" data-open="'+i+'"'+LI('projects',i)+'>'+
     '<div class="card-m" data-img="'+P+'.cover">'+(p.cover?'<img src="'+esc(p.cover)+'" alt="'+esc(p.client+' — '+p.title)+'" loading="lazy" draggable="false">':'<div class="ph"><span>'+(editing?'Carica copertina':'')+'</span></div>')+
     '<span class="card-go mono">Apri progetto ↗</span>'+tools+'</div>'+
     '<div class="card-c"><span class="mono muted">'+pad2(k+1)+'</span><div class="card-t">'+T(P+'.client','span','','Cliente')+' <span class="sl">/</span> '+T(P+'.title','span','','Progetto')+'</div>'+
