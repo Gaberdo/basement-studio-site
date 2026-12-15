@@ -592,6 +592,9 @@ body:not(.editing) .opt:empty{display:none}
     "n": "Sebago"
    },
    {
+    "n": "Briko"
+   },
+   {
     "n": "Sundek"
    },
    {
@@ -864,7 +867,7 @@ function projectHTML(i){
     '<div class="wrap"><div class="phead"><span class="mono muted rv">'+esc(p.client)+' — '+esc(p.year)+'</span>'+T(P+'.title','h1','disp ptitle rv d1','Progetto')+'</div>'+
     '<div class="pinfo"><div class="pmeta">'+meta.map(function(m){return '<div class="rv d2"><span class="mono muted">'+m[0]+'</span>'+T(m[1],'span','','—')+'</div>';}).join('')+'</div>'+T(P+'.brief','p','pbrief rv d3 opt','Descrizione del progetto')+'</div>'+
     '<div class="pgal">'+media+'</div>'+(editing?'<div class="add-row"><button class="li-add" data-addm="img" data-p="'+P+'.media">+ Foto</button><button class="li-add" data-addm="video" data-p="'+P+'.media">+ Video</button></div>':'')+
-    (n>1?'<a class="pnext" href="#p-'+esc(np.id)+'" data-next="'+ni+'"><span class="mono muted">'+esc(W.next||'Prossimo progetto')+' — '+pad2(ni+1)+'</span><span class="disp pnext-t">'+esc(np.client)+' <span class="ac">↗</span></span>'+(np.cover?'<img src="'+esc(np.cover)+'" alt="" loading="lazy">':'')+'</a>':'<div style="height:80px"></div>')+'</div>';
+    (n>1?'<a class="pnext" href="#p-'+esc(np.id)+'" data-next="'+ni+'"><span class="mono muted">'+esc(W.next||'Prossimo progetto')+' — '+pad2(ni+1)+' · '+esc(np.title)+'</span><span class="disp pnext-t">'+esc(np.client)+' <span class="ac">↗</span></span>'+(np.cover?'<img src="'+esc(np.cover)+'" alt="" loading="lazy">':'')+'</a>':'<div style="height:80px"></div>')+'</div>';
 }
 function fillProject(i){pj.innerHTML=projectHTML(i);bindEditable(pj);observe(pj);pj.querySelectorAll('video[autoplay]').forEach(play);}
 function openProject(i){
