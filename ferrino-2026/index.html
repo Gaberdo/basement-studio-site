@@ -164,6 +164,7 @@ section[id]{scroll-margin-top:40px}
 .cta-ar{transition:transform .4s var(--ease)}
 .cta:hover .cta-ar{transform:translateX(5px)}
 .ct-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(56px,7vw,110px);border-top:1px solid var(--ink);padding-top:16px}
+.ct-grid.tight{margin-top:20px}
 .ct{position:relative;display:flex;flex-direction:column;gap:6px;font-size:clamp(16px,1.3vw,19px)}
 .ct a:hover{color:var(--accent)}
 .ed-only{display:none}
@@ -272,7 +273,7 @@ body:not(.editing) .opt:empty{display:none}
   .fer-intro p{grid-column:1 / span 10}
 }
 @media (max-width:700px){
-  .hdr nav{gap:14px}.hdr nav a:nth-child(3){display:none}.logo .mono{display:none}
+  .hdr nav{gap:10px;font-size:10.5px}.hdr nav a,.hdr nav a span{white-space:nowrap}.hdr nav a:nth-child(3){display:none}.logo b{font-size:18px;white-space:nowrap}
   .hero{min-height:86svh}
   .hero-meta{grid-template-columns:1fr 1fr}.hero-meta>:nth-child(3){display:none}.hero-meta>:nth-child(2){text-align:right}
   .hero-foot{grid-template-columns:1fr}.hero-intro,.hero-note{grid-column:1}
@@ -320,8 +321,8 @@ body:not(.editing) .opt:empty{display:none}
   "m3": "Torino — 45.07°N 7.68°E",
   "l1": "Selected",
   "l2": "Works",
-  "intro": "Studio di produzione visiva a Torino. Immagini e-commerce ad alto volume, campagne, video e contenuti AI per brand.",
-  "note": "Una selezione di lavori recenti e, più in basso, come racconteremmo la collezione Ferrino."
+  "intro": "Studio fotografico a Torino. Immagini e-commerce ad alto volume, campagne, video e contenuti AI per brand.",
+  "note": "Una selezione di lavori recenti e, più in basso, una proposta per Ferrino."
  },
  "work": {
   "title": "Lavori",
@@ -613,7 +614,10 @@ body:not(.editing) .opt:empty{display:none}
     "n": "Guido Gobino"
    },
    {
-    "n": "Grattoni"
+    "n": "Magneti Marelli"
+   },
+   {
+    "n": "Eataly"
    }
   ]
  },
@@ -626,11 +630,11 @@ body:not(.editing) .opt:empty{display:none}
    },
    {
     "t": "On model & campagne",
-    "d": "Shooting in studio con modelle, styling e direzione creativa per lookbook e campagne."
+    "d": "Shooting in studio, styling e direzione creativa per lookbook e campagne."
    },
    {
     "t": "Video & motion",
-    "d": "Loop per pagine prodotto, social e reel, girati sullo stesso set delle foto."
+    "d": "Loop per pagine prodotto, social e reel, girati su set dedicati."
    },
    {
     "t": "AI content & try-on",
@@ -642,7 +646,7 @@ body:not(.editing) .opt:empty{display:none}
   "label": "Per Ferrino & C. S.p.A.",
   "kicker": "Proposta — Dicembre 2026",
   "title": "La montagna,\nin studio.",
-  "intro": "Dal 1870 Ferrino costruisce tende, zaini, sacchi a pelo e abbigliamento tecnico per chi va in montagna. Siamo a Torino anche noi: ecco come racconteremmo la vostra collezione online, dal catalogo alla campagna.",
+  "intro": "",
   "ideas": [
    {
     "t": "Still life tecnico",
@@ -663,13 +667,13 @@ body:not(.editing) .opt:empty{display:none}
     "img": ""
    },
    {
-    "t": "Scenari outdoor con AI",
-    "d": "Lo scatto di studio ambientato in montagna con la nostra pipeline AI: contenuti per campagne e social senza trasferte e senza dipendere dal meteo.",
-    "tag": "Campagna · Social",
+    "t": "Un team dedicato",
+    "d": "Nel nostro studio set, fotografi, stylist e post-produttori dedicati, con set luci creati apposta: un team che costruisce un metodo cucito sulle vostre necessità.",
+    "tag": "Metodo su misura",
     "img": ""
    }
   ],
-  "note": "Ritiro e riconsegna dei campioni, set dedicati e post-produzione interna: tutto a Torino."
+  "note": ""
  },
  "studio": {
   "label": "Lo studio",
@@ -707,8 +711,8 @@ body:not(.editing) .opt:empty{display:none}
  },
  "contact": {
   "label": "Contatti",
-  "l1": "Scendi nel",
-  "l2": "Basement",
+  "l1": "",
+  "l2": "",
   "cta": "Scrivici per un test shooting",
   "email": "project@basementstudio.eu",
   "subject": "Basement × Ferrino",
@@ -793,7 +797,7 @@ function MED(list,i){
 /* ---------- sections ---------- */
 function header(){
   var N='nav';
-  return '<header class="hdr"><a class="logo" href="#top"><b>Basement</b>'+T(N+'.tag','span','mono','Etichetta')+'</a>'+
+  return '<header class="hdr"><a class="logo" href="#top"><b>Basement Studio</b></a>'+
     '<nav class="mono"><a href="#lavori">'+T(N+'.work','span','','Lavori')+'</a><a href="#ferrino">'+T(N+'.ferrino','span','','Proposta')+'</a><a href="#studio">'+T(N+'.studio','span','','Studio')+'</a><a href="#contatti">'+T(N+'.contact','span','','Contatti')+'</a></nav></header>';
 }
 function hero(){
@@ -842,7 +846,7 @@ function ferrino(){
   var ideas=f.ideas.map(function(d,j){var q=F+'.ideas.'+j;var im=(d.img||editing)?IMG(q+'.img','idea-img','Immagine (facoltativa)'):'';
     return '<div class="idea rv d'+(j%4)+'"'+LI(F+'.ideas',j)+'>'+im+'<span class="mono ac">'+pad2(j+1)+'</span>'+T(q+'.t','h3','','Titolo')+T(q+'.d','p','','Testo')+T(q+'.tag','span','mono idea-tag opt','Tag')+LC(F+'.ideas',j)+'</div>';}).join('');
   return '<section class="fer" id="ferrino"><div class="wrap"><div class="fer-top mono rv">'+T(F+'.label','span','ac','Etichetta')+T(F+'.kicker','span','muted opt','Occhiello')+'</div>'+
-    T(F+'.title','h2','disp fer-t rv d1','Titolo')+'<div class="fer-intro">'+T(F+'.intro','p','rv d2','Introduzione')+'</div>'+
+    T(F+'.title','h2','disp fer-t rv d1','Titolo')+((f.intro||editing)?'<div class="fer-intro">'+T(F+'.intro','p','rv d2','Introduzione')+'</div>':'')+
     '<div class="ideas">'+ideas+'</div>'+LA(F+'.ideas','Idea')+T(F+'.note','p','fer-note mono opt rv','Nota')+'</div></section>';
 }
 function studio(){
@@ -863,8 +867,8 @@ function href(v){
 function contact(){
   var C='contact', c=S.contact;
   return '<section class="sec wrap contact" id="contatti"><span class="mono rv">'+T(C+'.label','span','','Etichetta')+'</span>'+
-    '<h2 class="disp ct-t rv d1">'+T(C+'.l1','span','','Riga 1')+'<br>'+T(C+'.l2','span','','Riga 2')+'<span class="ac">.</span></h2>'+
-    '<div class="ct-grid">'+c.items.map(function(it,j){var q=C+'.items.'+j,h=href(it.v);
+    ((c.l1||c.l2||editing)?'<h2 class="disp ct-t rv d1">'+T(C+'.l1','span','','Riga 1')+'<br>'+T(C+'.l2','span','','Riga 2')+'<span class="ac">.</span></h2>':'')+
+    '<div class="ct-grid'+((c.l1||c.l2||editing)?'':' tight')+'">'+c.items.map(function(it,j){var q=C+'.items.'+j,h=href(it.v);
       return '<div class="ct rv"'+LI(C+'.items',j)+'>'+T(q+'.k','span','mono muted','Etichetta')+(h&&!editing?'<a href="'+esc(h)+'"'+(/^https/.test(h)?' target="_blank" rel="noopener"':'')+'>'+esc(it.v)+'</a>':T(q+'.v','span','','Valore'))+LC(C+'.items',j)+'</div>';}).join('')+'</div>'+LA(C+'.items','Contatto')+'</section>';
 }
 function footer(){
