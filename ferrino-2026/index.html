@@ -850,11 +850,9 @@ function href(v){
   return '';
 }
 function contact(){
-  var C='contact', c=S.contact, mail='mailto:'+(c.email||'')+'?subject='+encodeURIComponent(c.subject||'');
+  var C='contact', c=S.contact;
   return '<section class="sec wrap contact" id="contatti"><span class="mono rv">'+T(C+'.label','span','','Etichetta')+'</span>'+
     '<h2 class="disp ct-t rv d1">'+T(C+'.l1','span','','Riga 1')+'<br>'+T(C+'.l2','span','','Riga 2')+'<span class="ac">.</span></h2>'+
-    '<a class="cta rv d2" href="'+esc(mail)+'">'+T(C+'.cta','span','','Pulsante')+'<span class="cta-ar">→</span></a>'+
-    '<div class="ed-only mono">Il pulsante scrive a '+T(C+'.email','span','','email')+' con oggetto '+T(C+'.subject','span','','oggetto')+'</div>'+
     '<div class="ct-grid">'+c.items.map(function(it,j){var q=C+'.items.'+j,h=href(it.v);
       return '<div class="ct rv"'+LI(C+'.items',j)+'>'+T(q+'.k','span','mono muted','Etichetta')+(h&&!editing?'<a href="'+esc(h)+'"'+(/^https/.test(h)?' target="_blank" rel="noopener"':'')+'>'+esc(it.v)+'</a>':T(q+'.v','span','','Valore'))+LC(C+'.items',j)+'</div>';}).join('')+'</div>'+LA(C+'.items','Contatto')+'</section>';
 }
