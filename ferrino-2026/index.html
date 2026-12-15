@@ -7,7 +7,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Basement Studio — Portfolio per Ferrino">
 <meta property="og:description" content="Selezione di lavori e proposta di Basement Studio, Torino.">
-<meta property="og:image" content="https://basementstudio.eu/assets/img/og-card.jpg">
+<meta property="og:image" content="https://basementstudio.eu/ferrino-2026/og-ferrino.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://basementstudio.eu/ferrino-2026/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://basementstudio.eu/ferrino-2026/og-ferrino.jpg?v=2">
 <meta name="theme-color" content="#E7E4E0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style id="css">
@@ -32,6 +38,8 @@ h1,h2,h3,p{margin:0}
 .muted{color:var(--muted)}
 .ac{color:var(--accent)}
 section[id]{scroll-margin-top:40px}
+.work{padding-top:clamp(48px,6vw,88px)}
+#lavori{scroll-margin-top:90px}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
@@ -311,7 +319,7 @@ body:not(.editing) .opt:empty{display:none}
   "m2": "Preparato per Ferrino & C. S.p.A.",
   "m3": "Torino — 45.07°N 7.68°E",
   "l1": "Selected",
-  "l2": "Work",
+  "l2": "Works",
   "intro": "Studio di produzione visiva a Torino. Immagini e-commerce ad alto volume, campagne, video e contenuti AI per brand.",
   "note": "Una selezione di lavori recenti e, più in basso, come racconteremmo la collezione Ferrino."
  },
@@ -812,9 +820,9 @@ function row(x,k){
 function work(){
   var W=S.work, vis=visibleProjects();
   var chips='<button class="chip'+(filter?'':' on')+'" data-filter="">'+esc(W.all)+'</button>'+allTags().map(function(t){return '<button class="chip'+(filter===t?' on':'')+'" data-filter="'+esc(t)+'">'+esc(t)+'</button>';}).join('');
-  var tools=editing?'':'<div class="tools"><div class="chips">'+chips+'</div><div class="views mono"><button data-view="grid" class="'+(view==='grid'?'on':'')+'">'+esc(W.grid)+'</button><span class="muted">/</span><button data-view="list" class="'+(view==='list'?'on':'')+'">'+esc(W.list)+'</button></div></div>';
+  var tools='';if(0)tools='<div class="tools"><div class="chips">'+chips+'</div><div class="views mono"><button data-view="grid" class="'+(view==='grid'?'on':'')+'">'+esc(W.grid)+'</button><span class="muted">/</span><button data-view="list" class="'+(view==='list'?'on':'')+'">'+esc(W.list)+'</button></div></div>';
   var body=(view==='list'&&!editing)?'<div class="list">'+vis.map(row).join('')+'</div>':'<div class="grid">'+vis.map(card).join('')+'</div>'+LA('projects','Progetto');
-  return '<section class="sec wrap" id="lavori"><div class="sec-head"><h2 class="disp">'+T('work.title','span','','Titolo')+'<sup class="mono">('+pad2(S.projects.length)+')</sup></h2>'+tools+'</div>'+body+'</section>';
+  return '<section class="wrap work" id="lavori">'+body+'</section>';
 }
 function clients(){
   var C='clients', ns=S.clients.names;
