@@ -57,9 +57,8 @@ section[id]{scroll-margin-top:40px}
 
 /* hero */
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto auto;padding-top:76px;padding-bottom:28px}
-.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--ink);padding-top:12px}
-.hero-meta>:nth-child(2){text-align:center}
-.hero-meta>:nth-child(3){text-align:right}
+.hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:1px solid var(--ink);padding-top:12px}
+.hero-meta>:nth-child(2){text-align:right}
 .hero-t{grid-row:3;font-size:clamp(84px,18.6vw,330px);margin:0 0 0 -.03em}
 .hero-t .ln{display:flex;align-items:center;gap:.1em}
 .hero-t .ln+.ln{justify-content:flex-end}
@@ -275,7 +274,7 @@ body:not(.editing) .opt:empty{display:none}
 @media (max-width:700px){
   .hdr nav{gap:10px;font-size:10.5px}.hdr nav a,.hdr nav a span{white-space:nowrap}.hdr nav a:nth-child(3){display:none}.logo b{font-size:18px;white-space:nowrap}
   .hero{min-height:86svh}
-  .hero-meta{grid-template-columns:1fr 1fr}.hero-meta>:nth-child(3){display:none}.hero-meta>:nth-child(2){text-align:right}
+  .hero-meta{grid-template-columns:1fr 1fr}.hero-meta>:nth-child(2){text-align:right}
   .hero-foot{grid-template-columns:1fr}.hero-intro,.hero-note{grid-column:1}
   .grid{row-gap:56px}
   .grid{column-gap:12px;row-gap:40px}
@@ -317,7 +316,6 @@ body:not(.editing) .opt:empty{display:none}
  },
  "hero": {
   "m1": "Portfolio 2026",
-  "m2": "Preparato per Ferrino & C. S.p.A.",
   "m3": "Torino — 45.07°N 7.68°E",
   "l1": "Selected",
   "l2": "Works",
@@ -815,7 +813,7 @@ function header(){
 function hero(){
   var h='hero';
   return '<section class="hero wrap" id="top">'+
-    '<div class="hero-meta mono rv">'+T(h+'.m1','span','','Etichetta')+T(h+'.m2','span','','Etichetta')+T(h+'.m3','span','','Etichetta')+'</div>'+
+    '<div class="hero-meta mono rv">'+T(h+'.m1','span','','Etichetta')+T(h+'.m3','span','','Etichetta')+'</div>'+
     '<h1 class="hero-t disp"><span class="ln rv d1">'+T(h+'.l1','span','','Riga 1')+'</span>'+
     '<span class="ln rv d2">'+T(h+'.l2','span','','Riga 2')+'</span></h1>'+
     '<div class="hero-foot rv d3">'+T(h+'.intro','p','hero-intro','Introduzione')+T(h+'.note','p','hero-note mono opt','Nota')+'<a href="#lavori" class="mono hero-scroll">Scorri ↓</a></div></section>';
